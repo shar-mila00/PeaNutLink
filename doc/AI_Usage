@@ -1,0 +1,64 @@
+============================================================
+           AI USAGE DECLARATION
+============================================================
+
+Name: Sharmila Dev Nath
+Student ID: 23301394
+Assignment: CSE489 Project Phase 2 - Peanut Supply Chain Management
+Date: May 15, 2025
+
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[X] ChatGPT
+[ ] GitHub Copilot
+[X] Google Gemini
+[X] Claude
+[X] Cursor
+[ ] Other: ________________
+
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[X] Learning/understanding concepts
+[X] Debugging my code
+[X] Generating code snippets
+[X] Writing text content
+[X] Design/styling ideas
+[ ] Image generation
+[ ] Other: ________________
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+Briefly describe what you used AI for and how:
+AI was used as a collaborative assistant for designing and implementing Phase 2 of the Peanut Supply Chain Android application and PHP REST backend. It helped structure database migrations (transport requests, deliveries, delivery_fields, quality records, payments, and payment transactions), refactor PHP REST API endpoints for secure role-based access, and implement Android UI screens for Driver Management, Transport Logistics, Weighbridge Deliveries, Multi-field Linking, and Quality Inspections.
+
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
+
+File: api/drivers.php Section: Driver CRUD & Vehicle assignment
+File: api/transport.php Section: Status workflow & driver assignment
+File: api/deliveries.php Section: Weighbridge delivery & multi-field linking
+File: api/finance.php Section: Per-delivery payments & transactions
+File: ui/deliveries/LinkDeliveryFieldsActivity.kt Section: Many-to-many field contribution calculation
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
+
+Signature: Sharmila Dev Nath
+Date: May 15, 2025
+
+============================================================
+Save as: docs/AI_Declaration.txt
+============================================================
