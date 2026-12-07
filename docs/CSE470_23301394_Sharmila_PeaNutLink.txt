@@ -1,0 +1,118 @@
+================================================================================
+                        PROJECT SUBMISSION DOCUMENT
+================================================================================
+
+COURSE CODE       : CSE489 (Android App Development)
+STUDENT NAME      : Sharmila Dev Nath
+STUDENT ID        : 23301394
+APPLICATION NAME  : PeaNutLink
+PROJECT TITLE     : PeaNutLink - Connected Peanut Supply Chain Platform
+DATE              : 5-12-2026
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+PeaNutLink is an end-to-end, multi-role supply chain management application designed
+to connect peanut farmers, factory administrators, factory staff, and drivers into
+a unified ecosystem. The system features a native Android frontend built with
+Jetpack Compose, Hilt, and Coroutines/Flow, paired with a scalable Kotlin Ktor
+backend service.
+
+================================================================================
+2. SYSTEM ARCHITECTURE & TECH STACK
+================================================================================
+- Frontend Platform  : Android (Native Kotlin, Minimum SDK 24, Target SDK 34)
+- UI Framework       : Jetpack Compose (Material Design 3)
+- State Management   : MVVM / MVI architecture with StateFlow and collectAsStateWithLifecycle
+- Dependency Inject  : Google Hilt
+- Network & Data     : Retrofit, Kotlinx Serialization, DataStore Preferences, Coil
+- Backend Framework  : Kotlin Ktor (Netty JVM Engine, JWT Authentication)
+- Database ORM       : Exposed ORM, HikariCP, PostgreSQL / H2 Database
+
+================================================================================
+3. CORE MODULES & ROLE-BASED FEATURES
+================================================================================
+
+--------------------------------------------------------------------------------
+A. FARMER MODULE
+--------------------------------------------------------------------------------
+- Profile & Ratings : Displays profile info, profile image, and rating score.
+- Active Contracts  : View active contract details (Owner, Start/End Dates, Expiry
+                      alerts). Request contract renewal or apply to available
+                      factory contracts.
+- Field Management  : Manage active fields with location coordinates, area size,
+                      and cultivars. Option to add or claim available fields.
+- Season Logging    : Record seasonal logs per field including planting dates,
+                      chemical applications, and watering schedules.
+- Transport Request : Submit transport requests for harvesting loads with field
+                      location details. Real-time status tracking (Pending,
+                      Approved, Incoming, Completed).
+- Payment & Requests: Track payment status and submit money requests for seeds,
+                      fertilizers, and equipment.
+
+--------------------------------------------------------------------------------
+B. FACTORY ADMIN MODULE
+--------------------------------------------------------------------------------
+- Contract Management: Create new contracts, invite farmers, approve/reject farmer
+                      join requests, and handle contract renewals.
+- Staff Management   : Review staff membership requests, monitor staff load entries,
+                      and rate staff performance.
+- Farmer Dashboard   : Track contract farmer records, seasonal logs, and rating
+                      scores.
+- Transport Dispatch : Process transport requests from Farmers and Staff. View
+                      available drivers, assign drivers, and manage transport
+                      lifecycles.
+- Payment Processing : Manage payment disbursements for Farmers, Staff, and Drivers.
+                      Approve or reject farmer money requests.
+
+--------------------------------------------------------------------------------
+C. FACTORY STAFF MODULE
+--------------------------------------------------------------------------------
+- Factory Membership : View current factory assignment and admin info, or request
+                      to join/leave factories.
+- Load Intake Record : Log incoming peanut loads with weight (kg), moisture percentage,
+                      grade (A/B/C), and multi-field mapping.
+- Load Requesting    : Request additional peanut load deliveries from specific
+                      factory fields, automatically notifying the factory Admin.
+- Delivery Intake    : Track incoming driver deliveries and confirm received loads.
+
+--------------------------------------------------------------------------------
+D. DRIVER MODULE
+--------------------------------------------------------------------------------
+- Transport Requests : View pending transport assignments dispatched by Admin.
+- Task Management    : Accept or decline transport tasks; update transport status
+                      to "Incoming" and "Delivered/Completed".
+- Payment History    : View earned payment records and status updates.
+
+--------------------------------------------------------------------------------
+E. CROSS-ROLE NOTIFICATIONS SYSTEM
+--------------------------------------------------------------------------------
+- Real-Time Badging  : Material 3 notification bell with dynamic red unread counter
+                      badge for all member roles (Admin, Farmer, Staff, Driver).
+- Event Alerts       : Instant notifications dispatched across all user interactions
+                      (Contract invitations/responses, Staff join requests,
+                      Transport assignments, Load entries, Payment updates).
+
+================================================================================
+4. VERIFICATION & TESTING
+================================================================================
+- Unit & Integration Tests: Verified database operations, JWT authentication flows,
+                            and API routes.
+- Build Verification       : Successfully compiled with zero errors across both
+                            `:app` (Android Compose) and `:backend` (Ktor JVM)
+                            Gradle modules.
+
+================================================================================
+5. ONLINE RESOURCES USED
+================================================================================
+- Kotlin Documentation: https://kotlinlang.org/docs/home.html
+- Project Structure Setup: Gemini AI and Claude AI
+
+================================================================================
+6. FUTURE ENHANCEMENT
+================================================================================
+- Profile picture update
+- Making the UI look more attractive
+================================================================================
+Submitted by: Sharmila Dev Nath (ID: 23301394)
+================================================================================

@@ -3,8 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <application
+        android:name=".PeanutApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -12,9 +17,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.PeaNut"
-        android:usesCleartextTraffic="true">
-
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.PeaNut">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -25,99 +29,15 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.auth.LoginActivity"
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.auth.RegisterActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.dashboard.AdminDashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.dashboard.FarmerDashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.dashboard.FactoryDashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.dashboard.DriverDashboardActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.contracts.ContractListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.fields.FieldListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.harvest.HarvestListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.transport.TransportListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.transport.CreateTransportActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.deliveries.DeliveryListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.deliveries.CreateDeliveryActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.deliveries.QualityInspectionActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.deliveries.LinkDeliveryFieldsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.finance.FinanceActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.finance.CreatePaymentActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.reports.ReportsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.settings.SettingsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.drivers.DriverListActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.drivers.CreateEditDriverActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 
 </manifest>

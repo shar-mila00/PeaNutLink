@@ -1,0 +1,60 @@
+============================================================
+           AI USAGE DECLARATION
+============================================================
+
+Name: Sharmila Dev Nath
+Student ID: 23301394
+Assignment: PeaNutLink Supply Chain Application
+Date: 5-12-2026
+
+------------------------------------------------------------
+1. AI TOOLS USED (check all that apply)
+------------------------------------------------------------
+[ ] None
+[ ] ChatGPT
+[ ] GitHub Copilot
+[X] Google Gemini
+[X] Claude
+[ ] Cursor
+[ ] Other: ________________
+
+------------------------------------------------------------
+2. PURPOSE OF AI USE (check all that apply)
+------------------------------------------------------------
+[X] Learning/understanding concepts
+[X] Debugging my code
+[ ] Generating code snippets
+[ ] Writing text content
+[X] Design/styling ideas
+[ ] Image generation
+[ ] Other: ________________
+
+------------------------------------------------------------
+3. DESCRIPTION OF AI USE
+------------------------------------------------------------
+AI was used strictly in a minor supporting role for debugging IDE build errors, verifying Kotlin type inference syntax, and refining UI spacing in Jetpack Compose layout cards.
+
+All primary application architecture, database schemas, Ktor REST API endpoints, state flow logic, role-based workflows (Farmer, Admin, Staff, Driver), and core business features were independently designed, implemented, and managed by me. AI only assisted in identifying minor compiler warnings and adjusting Material 3 styling components.
+
+------------------------------------------------------------
+4. AI-ASSISTED SECTIONS
+------------------------------------------------------------
+List specific files/sections where AI helped significantly:
+
+File: NavGraph.kt                 Section: Navigation state collection & syntax check
+File: LoginScreen.kt              Section: Material 3 card layout & icon alignment
+File: TopBar.kt                   Section: Notification badge UI positioning
+
+------------------------------------------------------------
+5. DECLARATION
+------------------------------------------------------------
+I declare that:
+- This disclosure is complete and accurate
+- I understand all code in my submission
+- I can explain and modify my work if asked
+- I take full responsibility for my submission
+
+Signature: ______Sharmila_________________
+Date: ________5-12-2026___________________
+
+

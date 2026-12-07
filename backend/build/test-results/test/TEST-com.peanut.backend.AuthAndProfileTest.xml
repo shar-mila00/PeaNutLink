@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.peanut.backend.AuthAndProfileTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-07T20:39:47.968Z" hostname="SHARMILA" time="3.716">
+  <properties/>
+  <testcase name="testTransportWorkflow" classname="com.peanut.backend.AuthAndProfileTest" time="0.548"/>
+  <testcase name="testRegisterAndLoginUserOfEachRole" classname="com.peanut.backend.AuthAndProfileTest" time="0.572"/>
+  <testcase name="testContractWorkflowAndFactoryMembership" classname="com.peanut.backend.AuthAndProfileTest" time="0.234"/>
+  <testcase name="testPaymentsMoneyRequestsAndRatings" classname="com.peanut.backend.AuthAndProfileTest" time="0.261"/>
+  <testcase name="testLoadIntakeAndStaffManagement" classname="com.peanut.backend.AuthAndProfileTest" time="0.234"/>
+  <testcase name="testPasswordValidationAndDuplicateEmail" classname="com.peanut.backend.AuthAndProfileTest" time="0.081"/>
+  <testcase name="testFieldsAndSeasonRecordsWorkflow" classname="com.peanut.backend.AuthAndProfileTest" time="0.196"/>
+  <testcase name="testProfileUpdates" classname="com.peanut.backend.AuthAndProfileTest" time="0.075"/>
+  <system-out><![CDATA[2026-12-08 02:39:48.308 [Test worker] INFO  c.peanut.backend.db.DatabaseFactory - Initializing database connection: driver=org.h2.Driver, url=jdbc:h2:mem:test_db;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+2026-12-08 02:39:48.349 [Test worker] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-08 02:39:48.646 [Test worker] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:test_db user=SA
+2026-12-08 02:39:48.650 [Test worker] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-08 02:39:48.710 [Test worker] INFO  c.peanut.backend.db.DatabaseFactory - Successfully connected to primary database: jdbc:h2:mem:test_db;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+2026-12-08 02:39:49.155 [Test worker] INFO  c.peanut.backend.db.DatabaseFactory - Database schema migration completed successfully for all 15 core tables.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
