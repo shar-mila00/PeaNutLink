@@ -1,8 +1,9 @@
 package com.peanut.backend
 
 import com.peanut.backend.config.JwtConfig
-import com.peanut.backend.db.DatabaseFactory
+import com.peanut.backend.db.*
 import com.peanut.backend.models.*
+import org.jetbrains.exposed.sql.insert
 import com.peanut.backend.service.ContractService
 import com.peanut.backend.service.FieldService
 import com.peanut.backend.service.LoadService
@@ -209,6 +210,37 @@ class AuthAndProfileTest {
 
         val records = fieldService.getContractFarmerRecords(contract.id, admin.id)
         assertEquals(1, records.size)
+    }
+
+    @Test
+    fun testClaimFieldWorkflow() = runBlocking {
+        val farmer = userService.registerUser(
+            RegisterRequest("Farmer Claimer", "farmer_claim_${UUID.randomUUID()}@example.com", "+99988", "password123", Role.FARMER)
+        )
+
+        // Unassigned field created in DB
+        val unassignedFieldId = UUID.randomUUID().toString()
+        DatabaseFactory.dbQuery {
+            FieldsTable.insert {
+                it[id] = unassignedFieldId
+                it[farmerId] = null
+                it[name] = "Unassigned Paddock"
+                it[areaHectares] = 20.0
+                it[latitude] = 35.0
+                it[longitude] = -119.0
+                it[cultivar] = "Runner"
+                it[active] = true
+            }
+        }
+
+        val available = fieldService.getAvailableFields()
+        assertTrue(available.any { it.id == unassignedFieldId })
+
+        val claimed = fieldService.claimField(unassignedFieldId, farmer.id)
+        assertEquals(farmer.id, claimed.farmerId)
+
+        val updatedAvailable = fieldService.getAvailableFields()
+        assertFalse(updatedAvailable.any { it.id == unassignedFieldId })
     }
 
     @Test

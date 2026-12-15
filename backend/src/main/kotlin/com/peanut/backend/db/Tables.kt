@@ -60,7 +60,7 @@ object FactoryStaffTable : Table("factory_staff") {
 // 5. Field Table
 object FieldsTable : Table("fields") {
     val id = varchar("id", 36)
-    val farmerId = varchar("farmer_id", 36).references(UsersTable.id)
+    val farmerId = varchar("farmer_id", 36).references(UsersTable.id).nullable()
     val name = varchar("name", 100)
     val areaHectares = double("area_hectares")
     val latitude = double("latitude")

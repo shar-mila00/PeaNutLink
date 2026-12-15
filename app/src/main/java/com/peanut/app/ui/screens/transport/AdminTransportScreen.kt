@@ -1,10 +1,10 @@
 package com.peanut.app.ui.screens.transport
 
-import android.content.Intent
-import android.net.Uri
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material3.*
@@ -64,7 +64,12 @@ fun AdminTransportScreen(
 
                     // Status filter chips
                     item {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
                             FilterChip(selected = selectedFilter == null, onClick = { selectedFilter = null; viewModel.loadData(null) }, label = { Text("All") })
                             FilterChip(selected = selectedFilter == "PENDING", onClick = { selectedFilter = "PENDING"; viewModel.loadData("PENDING") }, label = { Text("Pending") })
                             FilterChip(selected = selectedFilter == "APPROVED", onClick = { selectedFilter = "APPROVED"; viewModel.loadData("APPROVED") }, label = { Text("Approved") })

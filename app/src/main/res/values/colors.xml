@@ -2,4 +2,21 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary_green">#2E7D32</color>
+    <color name="screen_background">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="input_background">#F0F0F0</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#757575</color>
+    <color name="status_active">#2E7D32</color>
+    <color name="status_active_bg">#E8F5E9</color>
+    <color name="status_completed">#1976D2</color>
+    <color name="status_completed_bg">#E3F2FD</color>
+    <color name="status_pending">#F57C00</color>
+    <color name="status_pending_bg">#FFF3E0</color>
+    <color name="status_in_transit">#7B1FA2</color>
+    <color name="status_in_transit_bg">#F3E5F5</color>
+    <color name="status_rejected">#D32F2F</color>
+    <color name="status_rejected_bg">#FFEBEE</color>
+    <color name="divider_color">#E0E0E0</color>
 </resources>

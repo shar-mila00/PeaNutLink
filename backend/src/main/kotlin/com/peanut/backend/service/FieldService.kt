@@ -31,11 +31,12 @@ class FieldService {
         return field
     }
 
-    suspend fun createField(farmerId: String, req: CreateFieldRequest): FieldResponse = DatabaseFactory.dbQuery {
+    suspend fun createField(farmerId: String?, req: CreateFieldRequest): FieldResponse = DatabaseFactory.dbQuery {
         val fieldId = UUID.randomUUID().toString()
+        val ownerId = if (farmerId.isNullOrBlank()) null else farmerId
         FieldsTable.insert {
             it[id] = fieldId
-            it[this.farmerId] = farmerId
+            it[this.farmerId] = ownerId
             it[name] = req.name
             it[areaHectares] = req.areaHectares
             it[latitude] = req.latitude
@@ -80,7 +81,9 @@ class FieldService {
     }
 
     suspend fun getAvailableFields(): List<FieldResponse> = DatabaseFactory.dbQuery {
-        FieldsTable.selectAll().where { FieldsTable.active eq true }.map { it.toFieldResponse() }
+        FieldsTable.selectAll()
+            .where { (FieldsTable.farmerId.isNull() or (FieldsTable.farmerId eq "")) and (FieldsTable.active eq true) }
+            .map { it.toFieldResponse() }
     }
 
     suspend fun getFactoryFields(userId: String, userRole: Role): List<FieldResponse> = DatabaseFactory.dbQuery {
@@ -103,7 +106,7 @@ class FieldService {
             }
             fields
         } else if (userRole == Role.FARMER) {
-            FieldsTable.selectAll().where { FieldsTable.farmerId eq userId }.map { it.toFieldResponse() }
+            getAvailableFields()
         } else {
             FieldsTable.selectAll().where { FieldsTable.active eq true }.map { it.toFieldResponse() }
         }
@@ -112,8 +115,9 @@ class FieldService {
     suspend fun claimField(fieldId: String, farmerId: String): FieldResponse = DatabaseFactory.dbQuery {
         val field = FieldsTable.selectAll().where { FieldsTable.id eq fieldId }.singleOrNull()
             ?: throw ApiException(HttpStatusCode.NotFound, "Field not found")
-        if (field[FieldsTable.farmerId] != null) {
-            throw ApiException(HttpStatusCode.Conflict, "Field is already claimed")
+        val currentOwner = field[FieldsTable.farmerId]
+        if (!currentOwner.isNullOrBlank() && currentOwner != farmerId) {
+            throw ApiException(HttpStatusCode.Conflict, "Field is already claimed by another farmer")
         }
         FieldsTable.update({ FieldsTable.id eq fieldId }) {
             it[this.farmerId] = farmerId

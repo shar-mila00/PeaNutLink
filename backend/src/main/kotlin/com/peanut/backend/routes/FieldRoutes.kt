@@ -21,9 +21,10 @@ fun Route.fieldRoutes(fieldService: FieldService, uploadDirPath: String) {
 
             // POST /api/v1/fields
             post("/fields") {
-                val principal = call.requireRole(Role.FARMER)
+                val principal = call.getUserPrincipal()
                 val req = call.receive<CreateFieldRequest>()
-                val res = fieldService.createField(principal.userId, req)
+                val farmerId = if (principal.role == Role.FARMER) principal.userId else null
+                val res = fieldService.createField(farmerId, req)
                 call.respond(HttpStatusCode.Created, res)
             }
 

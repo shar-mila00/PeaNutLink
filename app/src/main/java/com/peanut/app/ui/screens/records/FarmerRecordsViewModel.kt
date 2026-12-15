@@ -49,8 +49,12 @@ class FarmerRecordsViewModel @Inject constructor(
             _isLoading.value = true
             repository.getMyFields().onSuccess { fList ->
                 _fields.value = fList
-                if (fList.isNotEmpty() && _selectedField.value == null) {
-                    selectField(fList[0])
+                if (fList.isNotEmpty()) {
+                    if (_selectedField.value == null || fList.none { it.id == _selectedField.value?.id }) {
+                        selectField(fList[0])
+                    }
+                } else {
+                    _selectedField.value = null
                 }
             }.onFailure {
                 _errorMessage.value = it.localizedMessage

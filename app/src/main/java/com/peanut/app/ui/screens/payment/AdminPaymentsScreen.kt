@@ -239,7 +239,7 @@ fun AdminPaymentsScreen(
                 title = { Text("Rate User") },
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Select rating (1 to 5 stars):")
+                        Text("Select rating (1 to 3 stars):")
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             (1..5).forEach { star ->
                                 Button(
